@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Monitoring Bimbingan Mahasiswa</title>
+    <!-- Favicon (using a nice emoji icon) -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📊</text></svg>">
+    <!-- Premium Custom Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+</head>
+<body>
+    <!-- Root Container mounted by React -->
+    <div id="root">
+        <!-- Static Loading Shell: Shown immediately to prevent a blank screen -->
+        <div class="app-container">
+            <header class="app-header">
+                <a href="#/" class="logo-section">
+                    <div class="logo-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+                    <span class="logo-text">BIMBINGAN</span>
+                </a>
+                <div class="nav-links">
+                    <div class="nav-item active"><i class="fa-solid fa-chart-line"></i> Dashboard</div>
+                    <div class="nav-item"><i class="fa-solid fa-users"></i> Mahasiswa</div>
+                </div>
+                <div class="header-meta">
+                    <div class="meta-status loading">
+                        <span class="dot"></span> Menghubungkan Backend...
+                    </div>
+                </div>
+            </header>
+            
+            <main class="app-content">
+                <div class="view-enter">
+                    <!-- Stat Card Skeletons -->
+                    <div class="stats-grid">
+                        <div class="stat-card primary">
+                            <div class="stat-icon skeleton" style="width: 52px; height: 52px; border-radius: 14px;"></div>
+                            <div class="stat-info" style="flex: 1;">
+                                <div class="skeleton" style="width: 80px; height: 10px; margin-bottom: 8px;"></div>
+                                <div class="skeleton" style="width: 50px; height: 25px;"></div>
+                            </div>
+                        </div>
+                        <div class="stat-card success">
+                            <div class="stat-icon skeleton" style="width: 52px; height: 52px; border-radius: 14px;"></div>
+                            <div class="stat-info" style="flex: 1;">
+                                <div class="skeleton" style="width: 100px; height: 10px; margin-bottom: 8px;"></div>
+                                <div class="skeleton" style="width: 40px; height: 25px;"></div>
+                            </div>
+                        </div>
+                        <div class="stat-card warning">
+                            <div class="stat-icon skeleton" style="width: 52px; height: 52px; border-radius: 14px;"></div>
+                            <div class="stat-info" style="flex: 1;">
+                                <div class="skeleton" style="width: 110px; height: 10px; margin-bottom: 8px;"></div>
+                                <div class="skeleton" style="width: 60px; height: 25px;"></div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Dashboard Layout Skeleton -->
+                    <div class="dashboard-layout">
+                        <div class="panel-card">
+                            <div class="panel-header">
+                                <div class="skeleton" style="width: 200px; height: 20px;"></div>
+                            </div>
+                            <div class="controls-row">
+                                <div class="skeleton" style="width: 100%; height: 38px; border-radius: 8px;"></div>
+                            </div>
+                            <div class="table-responsive">
+                                <table class="data-table">
+                                    <thead>
+                                        <tr>
+                                            <th><div class="skeleton" style="width: 100px; height: 12px;"></div></th>
+                                            <th><div class="skeleton" style="width: 80px; height: 12px;"></div></th>
+                                            <th><div class="skeleton" style="width: 60px; height: 12px;"></div></th>
+                                            <th><div class="skeleton" style="width: 80px; height: 12px;"></div></th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td><div class="skeleton" style="width: 180px; height: 14px;"></div></td>
+                                            <td><div class="skeleton" style="width: 120px; height: 14px;"></div></td>
+                                            <td><div class="skeleton" style="width: 150px; height: 14px;"></div></td>
+                                            <td><div class="skeleton" style="width: 70px; height: 24px; border-radius: 6px;"></div></td>
+                                        </tr>
+                                        <tr>
+                                            <td><div class="skeleton" style="width: 140px; height: 14px;"></div></td>
+                                            <td><div class="skeleton" style="width: 100px; height: 14px;"></div></td>
+                                            <td><div class="skeleton" style="width: 160px; height: 14px;"></div></td>
+                                            <td><div class="skeleton" style="width: 70px; height: 24px; border-radius: 6px;"></div></td>
+                                        </tr>
+                                        <tr>
+                                            <td><div class="skeleton" style="width: 160px; height: 14px;"></div></td>
+                                            <td><div class="skeleton" style="width: 110px; height: 14px;"></div></td>
+                                            <td><div class="skeleton" style="width: 130px; height: 14px;"></div></td>
+                                            <td><div class="skeleton" style="width: 70px; height: 24px; border-radius: 6px;"></div></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                        <div class="panel-card">
+                            <div class="panel-header">
+                                <div class="skeleton" style="width: 120px; height: 20px;"></div>
+                            </div>
+                            <div class="activity-list">
+                                <div class="activity-item">
+                                    <div class="activity-badge skeleton" style="width:32px; height:32px; border-radius:50%;"></div>
+                                    <div class="activity-content">
+                                        <div class="skeleton" style="width: 100%; height: 12px; margin-bottom: 6px;"></div>
+                                        <div class="skeleton" style="width: 60%; height: 10px;"></div>
+                                    </div>
+                                </div>
+                                <div class="activity-item">
+                                    <div class="activity-badge skeleton" style="width:32px; height:32px; border-radius:50%;"></div>
+                                    <div class="activity-content">
+                                        <div class="skeleton" style="width: 100%; height: 12px; margin-bottom: 6px;"></div>
+                                        <div class="skeleton" style="width: 40%; height: 10px;"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+            
+            <footer class="app-footer">
+                <div class="skeleton" style="width: 280px; height: 10px; margin: 0 auto;"></div>
+            </footer>
+        </div>
+    </div>
+
+    <!-- Core UMD CDN dependencies (stable and fast Cloudflare cdnjs) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js" crossorigin="anonymous"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js" crossorigin="anonymous"></script>
+    <!-- Babel for on-the-fly JSX transpilation -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.3/babel.min.js" crossorigin="anonymous"></script>
+
+    <!-- Main React Logic using Babel Standalone -->
+    <script src="app.js" type="text/babel"></script>
+</body>
+</html>
