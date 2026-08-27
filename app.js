@@ -1,3 +1,8 @@
+// External Links
+const LINK_DATABASE = "https://docs.google.com/spreadsheets/d/1u-H6iUJVIyKnURdGkSfDS042zHK0B3_xuVdl1sE3L9Y/edit?gid=0#gid=0";
+const LINK_GOOGLE_FORM = "https://docs.google.com/spreadsheets/d/14vz7BeyjiJWsIgJ76jSB2y6mRRTg-RLmjQAMlBPZzsQ/edit?resourcekey=&gid=835707632#gid=835707632";
+const LINK_FOLDER_DATABASE = "https://drive.google.com/drive/u/7/folders/1zxW6q7Q7UEp7bvcQteaFzD4ttR95CNLE0c9ISOVpG6pXSJ9DgrU623V61ipFpIQPy3jATDi-";
+
 // Mock Data for fallback and initial preview
 const MOCK_DATA = [
   {
@@ -161,6 +166,7 @@ function App() {
   const [isDemo, setIsDemo] = React.useState(!localStorage.getItem("gas_web_app_url") && !DEFAULT_API_URL);
   const [showSettings, setShowSettings] = React.useState(false);
   const [showUpdateModal, setShowUpdateModal] = React.useState(false);
+  const [showSidebar, setShowSidebar] = React.useState(false);
   const [selectedRow, setSelectedRow] = React.useState(null);
 
   // Monitor window hash changes for routing
@@ -330,6 +336,12 @@ function App() {
         </nav>
         
         <div className="header-meta">
+          <button className="btn-action btn-sidebar-toggle" onClick={() => setShowSidebar(true)} title="Buka Sidebar Dokumen & Database">
+            <i className="fa-solid fa-folder-tree"></i>
+            <span>Akses Dokumen</span>
+            <span className="sidebar-pill">3</span>
+          </button>
+
           <div className={`meta-status ${loading ? "loading" : ""}`}>
             <span className="dot"></span>
             <span>{loading ? "Sinkronisasi..." : isDemo ? "Mode Demo (Mock)" : "Terhubung"}</span>
@@ -409,6 +421,23 @@ function App() {
           }}
         />
       )}
+
+      {/* Floating Trigger Tab for Quick Access Slide Sidebar */}
+      <button 
+        className="floating-sidebar-tab" 
+        onClick={() => setShowSidebar(true)} 
+        title="Buka Sidebar Dokumen & Database"
+      >
+        <i className="fa-solid fa-folder-tree"></i>
+        <span>Akses Dokumen</span>
+        <span className="tab-badge">3</span>
+      </button>
+
+      {/* Quick Access Slide Sidebar Drawer */}
+      <QuickAccessSidebar 
+        isOpen={showSidebar} 
+        onClose={() => setShowSidebar(false)} 
+      />
 
       {/* Footer */}
       <footer className="app-footer">
@@ -1115,6 +1144,106 @@ function UpdateStatusModal({ item, onSave, onClose }) {
             </button>
           </div>
         </form>
+      </div>
+    </div>
+  );
+}
+
+// -------------------------------------------------------------
+// Component: Quick Access Slide Sidebar Drawer
+// -------------------------------------------------------------
+function QuickAccessSidebar({ isOpen, onClose }) {
+  if (!isOpen) return null;
+
+  return (
+    <div className="sidebar-backdrop" onClick={onClose}>
+      <div className="sidebar-drawer" onClick={(e) => e.stopPropagation()}>
+        <div className="sidebar-header">
+          <div className="sidebar-title">
+            <i className="fa-solid fa-folder-tree"></i>
+            <span>Akses Dokumen & Data</span>
+          </div>
+          <button className="sidebar-close-btn" onClick={onClose} title="Tutup Sidebar">
+            <i className="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+
+        <div className="sidebar-body">
+          <div className="sidebar-section-title">Dokumen & Spreadsheet Eksternal</div>
+
+          <div className="sidebar-links-list">
+            <a 
+              href={LINK_DATABASE} 
+              target="_blank" 
+              rel="noopener noreferrer" 
+              className="sidebar-item database-item"
+              title="Buka Spreadsheet Database Bimbingan"
+            >
+              <div className="sidebar-item-icon">
+                <i className="fa-solid fa-table"></i>
+              </div>
+              <div className="sidebar-item-info">
+                <div className="sidebar-item-header">
+                  <h4>Database Bimbingan</h4>
+                  <span className="badge badge-success">Sheets</span>
+                </div>
+                <p>Master data spreadsheet bimbingan mahasiswa</p>
+              </div>
+              <div className="sidebar-item-arrow">
+                <i className="fa-solid fa-arrow-up-right-from-square"></i>
+              </div>
+            </a>
+
+            <a 
+              href={LINK_GOOGLE_FORM} 
+              target="_blank" 
+              rel="noopener noreferrer" 
+              className="sidebar-item form-item"
+              title="Buka Spreadsheet Respon Google Form"
+            >
+              <div className="sidebar-item-icon">
+                <i className="fa-solid fa-clipboard-list"></i>
+              </div>
+              <div className="sidebar-item-info">
+                <div className="sidebar-item-header">
+                  <h4>Google Form</h4>
+                  <span className="badge" style={{ background: "rgba(124,58,237,0.1)", color: "#7c3aed", border: "1px solid rgba(124,58,237,0.25)" }}>Respon</span>
+                </div>
+                <p>Spreadsheet respon pengajuan form bimbingan</p>
+              </div>
+              <div className="sidebar-item-arrow">
+                <i className="fa-solid fa-arrow-up-right-from-square"></i>
+              </div>
+            </a>
+
+            <a 
+              href={LINK_FOLDER_DATABASE} 
+              target="_blank" 
+              rel="noopener noreferrer" 
+              className="sidebar-item folder-item"
+              title="Buka Folder Google Drive Database"
+            >
+              <div className="sidebar-item-icon">
+                <i className="fa-solid fa-folder-open"></i>
+              </div>
+              <div className="sidebar-item-info">
+                <div className="sidebar-item-header">
+                  <h4>Folder Database</h4>
+                  <span className="badge" style={{ background: "rgba(245,158,11,0.1)", color: "#d97706", border: "1px solid rgba(245,158,11,0.25)" }}>Drive</span>
+                </div>
+                <p>Direktori folder penyimpanan berkas bimbingan</p>
+              </div>
+              <div className="sidebar-item-arrow">
+                <i className="fa-solid fa-arrow-up-right-from-square"></i>
+              </div>
+            </a>
+          </div>
+        </div>
+
+        <div className="sidebar-footer">
+          <i className="fa-solid fa-circle-info" style={{ color: "var(--primary)" }}></i>
+          <span>Tautan akan terbuka di tab baru Google Docs / Drive.</span>
+        </div>
       </div>
     </div>
   );
