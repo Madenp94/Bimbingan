@@ -68,7 +68,8 @@ const MOCK_DATA = [
     fileUrl: "https://drive.google.com/open?id=5E6F7G8H9I0J1K2L3M4N",
     bimbinganKe: 1,
     jenisBimbingan: "Hasil",
-    status: "Revisi",
+    status: "Revisi & Print",
+    linkRevisi: "https://docs.google.com/document/d/5E6F7G8H9I0J1K2L3M4N/edit",
     tanggalUpdate: "2026-07-02T16:30:00.000Z"
   },
   {
@@ -87,6 +88,9 @@ const MOCK_DATA = [
 // Helper functions
 const renderStatusBadge = (status) => {
   const cleanStatus = (status || "menunggu").toLowerCase().trim();
+  if (cleanStatus === "revisi & print" || cleanStatus === "revisi &amp; print" || cleanStatus === "revisi and print" || cleanStatus === "revisi & cetak") {
+    return <span className="badge badge-revisi-print"><i className="fa-solid fa-print"></i> Revisi &amp; Print</span>;
+  }
   if (cleanStatus === "revisi") return <span className="badge badge-danger"><i className="fa-solid fa-triangle-exclamation"></i> Revisi</span>;
   if (cleanStatus === "siap cetak") return <span className="badge badge-success"><i className="fa-solid fa-check-double"></i> Siap Cetak</span>;
   return <span className="badge badge-warning"><i className="fa-solid fa-clock"></i> Menunggu</span>;
@@ -227,11 +231,12 @@ function App() {
       if (isDemo) {
         setData(prev => prev.map(item => {
           if (item.id === rowId) {
+            const isRevisi = newStatus === "Revisi" || newStatus === "Revisi & Print";
             return { 
               ...item, 
               status: newStatus, 
               tanggalUpdate: new Date().toISOString(),
-              linkRevisi: newStatus === "Revisi" ? linkRevisi : item.linkRevisi
+              linkRevisi: isRevisi ? linkRevisi : item.linkRevisi
             };
           }
           return item;
@@ -240,7 +245,7 @@ function App() {
       }
 
       let url = `${apiUrl}?action=updateStatus&rowId=${rowId}&status=${encodeURIComponent(newStatus)}&password=${encodeURIComponent(password)}`;
-      if (newStatus === "Revisi" && linkRevisi) {
+      if ((newStatus === "Revisi" || newStatus === "Revisi & Print") && linkRevisi) {
         url += `&linkRevisi=${encodeURIComponent(linkRevisi)}`;
       }
       const response = await fetch(url, {
@@ -533,7 +538,7 @@ function DashboardView({ data, studentSummary, loading }) {
                     <td>{renderJenisBadge(row.jenisBimbingan)}</td>
                     <td>{renderStatusBadge(row.status)}</td>
                     <td className="file-link-cell">
-                      {(row.status || "").toLowerCase().trim() === "revisi" && row.linkRevisi ? (
+                      {((row.status || "").toLowerCase().trim().includes("revisi")) && row.linkRevisi ? (
                         <a href={row.linkRevisi} target="_blank" rel="noopener noreferrer" className="file-link" style={{ color: "var(--danger)" }}>
                           <i className="fa-solid fa-file-pen"></i> Buka Revisi
                         </a>
@@ -984,14 +989,16 @@ function UpdateStatusModal({ item, onSave, onClose }) {
   const defaultLinkRevisi = item.linkRevisi || (item.fileUrl ? getDocsUrl(item.fileUrl) : "");
   const [linkRevisi, setLinkRevisi] = React.useState(defaultLinkRevisi);
 
+  const isRevisiStatus = status === "Revisi" || status === "Revisi & Print";
+
   const handleSubmit = async (e) => {
     e.preventDefault();
     if (!password.trim()) {
       alert("Masukkan password otentikasi!");
       return;
     }
-    if (status === "Revisi" && !linkRevisi.trim()) {
-      alert("Masukkan Link Revisi (Google Dokumen) untuk status Revisi!");
+    if (isRevisiStatus && !linkRevisi.trim()) {
+      alert(`Masukkan Link Revisi (Google Dokumen) untuk status ${status}!`);
       return;
     }
     setIsSaving(true);
@@ -1040,12 +1047,13 @@ function UpdateStatusModal({ item, onSave, onClose }) {
             >
               <option value="menunggu">Menunggu</option>
               <option value="Revisi">Revisi</option>
+              <option value="Revisi & Print">Revisi &amp; Print</option>
               <option value="Siap Cetak">Siap Cetak</option>
             </select>
           </div>
 
-          {/* Input Link Revisi — hanya muncul saat status = Revisi */}
-          {status === "Revisi" && (
+          {/* Input Link Revisi — muncul saat status = Revisi atau Revisi & Print */}
+          {isRevisiStatus && (
             <div style={{ animation: "fadeIn 0.2s ease-out" }}>
               <label style={{ display: "block", fontSize: "0.85rem", color: "var(--danger)", marginBottom: "0.5rem", fontWeight: 500 }}>
                 <i className="fa-solid fa-file-pen"></i> Link Revisi (Google Dokumen) <span style={{ color: "var(--danger)" }}>*</span>

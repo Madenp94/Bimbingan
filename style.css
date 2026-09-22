@@ -902,6 +902,7 @@ main.app-content {
 .badge-warning { background: rgba(245, 158, 11, 0.1); color: #d97706; border: 1px solid rgba(245, 158, 11, 0.2); }
 .badge-info { background: rgba(14, 165, 233, 0.1); color: var(--secondary); border: 1px solid rgba(14, 165, 233, 0.2); }
 .badge-danger { background: rgba(239, 68, 68, 0.1); color: #dc2626; border: 1px solid rgba(239, 68, 68, 0.2); }
+.badge-revisi-print { background: rgba(234, 88, 12, 0.12); color: #ea580c; border: 1px solid rgba(234, 88, 12, 0.25); }
 
 /* Download Link & Buttons */
 .btn-action {
